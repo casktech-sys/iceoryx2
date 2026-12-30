@@ -668,10 +668,12 @@ impl<
     where
         UserHeader: Default,
     {
+        // Demo: a change that only improves readability
         let shared_state = self.publisher_shared_state.lock();
+        let layout = shared_state.sender.chunk_layout(slice_len);
         let chunk = shared_state
             .sender
-            .allocate(shared_state.sender.chunk_layout(slice_len))?;
+            .allocate(layout)?;
         let node_id = shared_state.sender.service_state.shared_node().id();
         let header_ptr = chunk.header as *mut Header;
         let user_header_ptr: *mut UserHeader = chunk.user_header.cast();
